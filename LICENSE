@@ -1,0 +1,15 @@
+DeckTerm is a multi-license repository.
+
+Original DeckTerm code, artwork and documentation are covered as follows.
+
+* Apple app, installation guide, repository documentation and shared artwork
+  (including the application icon): MIT. See apple/LICENSE and docs/LICENSE.
+* Android app code and build scripts: GPL-3.0-only. See android/LICENSE.
+  The Android application is distributed under GPL version 3 only.
+
+The original licenses of third-party components remain in force. See
+apple/Vendor/SwiftTerm/LICENSE, apple/Notices/ and
+android/app/src/main/assets/notices/ for credits, license texts and exceptions.
+The Termux-derived files under android/app/src/main/java/com/termux/ are based
+on termux-app v0.118.3. The local changes for DeckTerm 1.3 (2026-12-26)
+decouple the original shell callbacks and expose bracketed-paste state.

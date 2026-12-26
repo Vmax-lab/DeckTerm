@@ -1,0 +1,7 @@
+{
+  "name": "工作站 · 自动选路",
+  "host": { "address": "station.example", "user": "member", "port": 22, "fingerprint": "" },
+  "route": "automatic",
+  "relay": { "address": "jump.example", "user": "gateway", "port": 22, "fingerprint": "" },
+  "relayTarget": "station.internal.example"
+}

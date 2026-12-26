@@ -1,0 +1,13 @@
+<resources>
+    <style name="DeckTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0C1116</item>
+        <item name="android:colorAccent">#6BE3C4</item>
+        <item name="android:colorControlActivated">#6BE3C4</item>
+        <item name="android:textColorPrimary">#E8EEF3</item>
+        <item name="android:textColorSecondary">#B7C2CC</item>
+        <item name="android:statusBarColor">#0C1116</item>
+        <item name="android:navigationBarColor">#111920</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

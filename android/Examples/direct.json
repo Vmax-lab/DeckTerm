@@ -1,0 +1,5 @@
+{
+  "name": "工作站",
+  "host": { "address": "station.example", "user": "member", "port": 22, "fingerprint": "" },
+  "route": "direct"
+}
