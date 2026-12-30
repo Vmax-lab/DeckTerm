@@ -4,16 +4,17 @@
 
 **[打开安装指南](https://vmax-lab.github.io/DeckTerm/)** · [文字版步骤](docs/INSTALL.md) · [全部版本](https://github.com/Vmax-lab/DeckTerm/releases) · [反馈问题](https://github.com/Vmax-lab/DeckTerm/issues)
 
-## 下载 1.3
+## 选择安装方式 · v1.3
 
-| 设备 | 安装包 | 安装方式 |
+| 设备 | 下载 | 如何安装和续签 |
 | --- | --- | --- |
-| iPhone 和 iPad，系统版本 17 或以上 | [下载 IPA](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-iOS.ipa) | 保存到「文件」，在 SideStore 的 My Apps 点「＋」导入 |
-| Android 手机和平板，8.0 或以上 | [下载 APK](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-Android.apk) | 下载后，用文件管理器打开已签名的 APK |
+| iPhone / iPad，有 Mac | [Xcode 工程 ZIP](https://github.com/Vmax-lab/DeckTerm/archive/refs/tags/v1.3.zip) | [在 Mac 签名运行](https://vmax-lab.github.io/DeckTerm/#xcode)，无需 SideStore，续签时用原工程 |
+| iPhone / iPad，希望在设备上续签 | [未签名 IPA](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-iOS.ipa) | [用电脑安装 SideStore 稳定版](https://vmax-lab.github.io/DeckTerm/#sidestore)，先成功刷新 SideStore，再导入 IPA |
+| Android 手机和平板，8.0 或以上 | [已签名 APK](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-Android.apk) | [用文件管理器安装](https://vmax-lab.github.io/DeckTerm/#android-title)，无需定期续签 |
 
-首次设置 SideStore 需要用自己的电脑。免费 Apple 账户的签名有效期为 7 天，建议每 5 天在设备上刷新 SideStore 和 DeckTerm。若商店找不到 LocalDevVPN，请先查看[安装工具和备用方案](docs/INSTALL.md)。
+iOS / iPadOS 17 起支持。免费个人签名有效期为 7 天，建议第 5 天在每台设备上检查并续签。已有安装请沿用原签名方式。切换前请先[核对连接配置](https://vmax-lab.github.io/DeckTerm/#keep)。遇到服务器繁忙或超时，先看[登录故障处理](https://vmax-lab.github.io/DeckTerm/#signin)。
 
-[校验文件](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/SHA256SUMS.txt) · [离线安装包和指南](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-offline.zip)
+[校验文件](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/SHA256SUMS.txt) · [原版离线安装包](https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-offline.zip)（安装说明以[在线指南](https://vmax-lab.github.io/DeckTerm/)为准）
 
 ## 第一次使用
 

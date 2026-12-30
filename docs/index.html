@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="下载 DeckTerm 1.3，按步骤在 iPhone、iPad 和 Android 设备上安装、续签并通过 SSH 打开 Agent Deck。">
+<meta name="description" content="在 iPhone 和 iPad 上选择 Xcode 或 SideStore 安装 DeckTerm，查看 7 天续签步骤和登录故障处理。Android 可直接下载 APK。">
 <title>DeckTerm 1.3 · 安装指南</title>
 <style>
 :root{color-scheme:light dark;--bg:#f6f8f8;--panel:#fff;--ink:#10262e;--text:#384f57;--dim:#52676e;--line:#dbe4e5;--track:#e9efef;--brand:#006d60;--mint:#e0f5ef;--cta:#006e60;--hover:#005e51;--outline:#12897c;--shadow:0 5px 22px #143e4206}
@@ -48,6 +48,26 @@ html:not([data-os]) .pills{display:none}html:not([data-os]) .android,html:not([d
 @media(max-width:365px){.navlink svg,button svg{display:none}.wrap{padding-left:15px;padding-right:15px}.links{column-gap:14px}.links a{font-size:.85rem}button{font-size:.88rem}.steps>li{padding-left:36px}}
 @media(prefers-color-scheme:dark){:root{--bg:#0d171c;--panel:#16252b;--ink:#eef7f7;--text:#cedede;--dim:#a1b8bb;--line:#314349;--track:#24393f;--brand:#74e2cb;--mint:#123730;--cta:#007b69;--hover:#006554;--outline:#74e2cb}}
 @media print{*{color:black!important;box-shadow:none!important;background:white!important}body{font-size:10.5pt}main.wrap{display:block;padding-top:10px}header .wrap{height:auto}aside{position:static}.pills,.navlink,.check,.leftnote,.back,.links{display:none}.box{padding:8px 0;border:none}.box h2{display:none}.cta{justify-content:flex-start;padding:0;min-height:0}.meta{text-align:left}.guide{margin-top:7px}.steps>li{padding-bottom:10px;break-inside:avoid}.qa,.callout{break-inside:avoid}details>summary::after{display:none}a[href^=https]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}}
+.methods{display:grid;gap:9px;margin-bottom:16px}
+.methods button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;text-align:left;line-height:1.38;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+.methods button[aria-pressed=true]{background:var(--mint);border-color:var(--brand);box-shadow:inset 0 0 0 .5px var(--brand)}
+.methods b{font-size:1rem}.methods button[aria-pressed=true] b{color:var(--brand)}
+.methods small{font-size:.85rem;font-weight:400;grid-column:1;color:var(--text)}
+.methods button::after{content:"";width:18px;height:18px;grid-column:2;grid-row:1/3;border-radius:50%;border:1.5px solid var(--dim)}
+.methods button[aria-pressed=true]::after{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 4px var(--mint)}
+.way h2,.way h3,.guide,[id]{scroll-margin-top:18px}
+.guide code{font:.92em ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);word-break:normal}
+.way .links{gap:0 18px}
+.way .extra p+p{margin-top:8px}
+.way .callout .small{color:var(--text)}
+.help{margin:24px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 19px}
+.help p{margin-top:7px}.help .tools{margin:4px 0 -7px}
+.check summary{gap:10px}
+html[data-method=xcode] .sideway,html[data-method=sidestore] .macway,html:not([data-method]) .methods{display:none}
+html:not([data-method]) .way{margin-top:23px}
+@media(min-width:761px) and (max-height:740px){aside{position:static}}
+@media(max-width:760px){.methods{gap:8px;margin:0 0 13px}.methods button{padding:10px 13px}.box .note{margin-top:11px}.help{margin-top:18px;padding:15px}.macway .meta{margin-bottom:16px}}
+@media print{.methods{display:none}.help{break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -64,10 +84,20 @@ html:not([data-os]) .pills{display:none}html:not([data-os]) .android,html:not([d
 <button type="button" data-os="android" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16a9 9 0 0 1 18 0H3ZM7.5 8 5 4m11.5 4L19 4M8.5 12.5h.1m6.8 0h.1" stroke-width="2"/></svg>Android</button>
 </div>
 <div class="ios">
+<div class="methods" role="group" aria-label="选择 Apple 设备的安装方式">
+<button type="button" data-method="xcode" aria-pressed="true"><b>Mac + Xcode</b><small>用自己的 Mac 安装和续签</small></button>
+<button type="button" data-method="sidestore" aria-pressed="false"><b>SideStore + IPA</b><small>首次用电脑，之后在设备上续签</small></button>
+</div>
+<div class="macway">
+<a class="cta" href="https://github.com/Vmax-lab/DeckTerm/archive/refs/tags/v1.3.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 Xcode 工程 ZIP</a>
+<p class="meta">iOS / iPadOS 17 及以上 · v1.3 源码</p>
+</div>
+<div class="sideway">
 <a class="cta" download href="https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-iOS.ipa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 DeckTerm IPA</a>
 <p class="meta">iOS / iPadOS 17 及以上 · 3.55 MB</p>
-<p class="note">两种设备共用同一份 IPA。请保存到<strong>「文件」</strong>，再用 SideStore 签名安装。</p>
+<p class="note">iPhone 和 iPad 共用一份 IPA。先存到「文件」，完成第 4 步再导入。</p>
 <details class="check"><summary>核对 IPA 文件信息</summary><p>DeckTerm-1.3-iOS.ipa<br>SHA-256</p><code>9fb8fb3ee9798bdf66bb2805f26b43c0257cee37fb6e3c87d06cb71a7fdc4ef1</code></details>
+</div>
 </div>
 <div class="android">
 <a class="cta" download href="https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 DeckTerm APK</a>
@@ -79,36 +109,69 @@ html:not([data-os]) .pills{display:none}html:not([data-os]) .android,html:not([d
 <p class="leftnote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5q0 7-8 10-8-3-8-10V6Z"/><path d="m8.5 11.5 2.5 2.4 4.5-4.7"/></svg>安装包不含预设账号和主机地址。每台设备首次连接时单独授权。</p>
 </aside>
 <article class="guide" aria-label="安装指南">
-<section class="ios" aria-labelledby="intro">
-<h2 id="intro">用 SideStore 安装</h2>
-<p class="lead">每台设备首次安装要用自己的电脑。免费签名有效期为 <strong>7&nbsp;天</strong>，之后通常可在设备上续签。</p>
-<nav class="links" aria-label="快速定位"><a href="#import">已装 SideStore？直接导入</a><a href="#renew">到期前续签</a></nav>
+<div id="intro" class="ios">
+<section class="macway way" aria-labelledby="xcode">
+<h2 id="xcode">用 Xcode 安装到 iPhone 或 iPad</h2>
+<p class="lead">用自己的 Apple 账户在 Mac 上签名，无需 SideStore 或本地 VPN。免费签名有效期 <strong>7 天</strong>，建议第 5 天连回 Mac 续签。</p>
+<nav class="links" aria-label="Xcode 快速定位"><a href="#mac-renew">原工程续签</a><a href="#connect">连接工作站</a><a href="#signin">登录失败</a></nav>
 <ol class="steps">
-<li><span class="num" aria-hidden="true">1</span><div class="step-title"><h3>准备安装工具</h3><span class="tag">首次设置</span></div>
-<p>手机或平板先设好锁屏密码，连上 Wi-Fi，安装 <a href="https://apps.apple.com/app/localdevvpn/id6755608044">LocalDevVPN</a>。打开后点「Connect」，按提示允许添加 VPN 配置。</p>
-<details class="extra"><summary>商店里找不到 LocalDevVPN？</summary>
-<p>先看 <a href="https://docs.sidestore.io/docs/installation/prerequisites.html">SideStore 官方准备说明</a>，可用工具可能随地区和版本变化。已有可用的 SideStore 本地 VPN 可以继续用。</p>
-<p>若能安装 <a href="https://apps.apple.com/app/wireguard/id1441195209">WireGuard</a>，可在完成第 2、3 步后检查 SideStore 的「Settings → User Customizations」。仅当能看到「Export WireGuard Config」和「EMProxy (WireGuard) Server」时，才适用下面的<a href="https://github.com/SideStore/SideStore/issues/1838">社区方案</a>。</p>
-<p>从本机导出 SideStore.conf，打开上述 EMProxy 开关。切换到 WireGuard，点「＋」，从文件导入刚导出的配置并启用，再打开 SideStore。之后文中的本地 VPN 就指这条连接。若没有这些选项，先停在这里，等官方提供适配方案。不要导入陌生人发来的配置。</p></details>
-<p>电脑安装 <a href="https://iloader.app/">iloader</a>，准备一根能传数据的 USB 线。Windows 请先按<a href="https://docs.sidestore.io/docs/installation/prerequisites.html">官方准备说明</a>安装 iTunes。</p>
-</li>
-<li><span class="num" aria-hidden="true">2</span><div class="step-title"><h3>把 SideStore 装到设备上</h3><span class="tag">电脑</span></div>
-<p>用数据线连接并解锁设备，确认「信任此电脑」。打开 iloader，用自己的 Apple 账户登录，选中这台设备，点 <b>Install SideStore (Stable)</b>。等主屏幕出现 SideStore 图标。</p>
-<p class="small">iloader 和 SideStore 都是第三方工具。本页无需登录，请勿把密码、验证码或设备配对文件发给别人。</p></li>
-<li><span class="num" aria-hidden="true">3</span><div class="step-title"><h3>信任自己的开发者身份</h3><span class="tag">手机或平板</span></div>
-<p>打开「设置 → 通用 → VPN 与设备管理」，在「开发者 App」下选自己的账户。iOS 17 点「信任」，18 及以上按提示「允许并重新启动」。</p>
-<p>在「设置 → 隐私与安全性 → 开发者模式」打开开关。按提示重启，解锁后再确认启用。</p></li>
-<li><span class="num" aria-hidden="true">4</span><h3>先刷新一次 SideStore</h3>
-<p>确认 Wi-Fi 和第 1 步的本地 VPN 都已连接。打开 SideStore，用与 iloader 相同的 Apple 账户登录。进入 <b>My Apps</b>，点 SideStore 右侧的天数（如 <b>7 DAYS</b>），等刷新成功再导入。</p></li>
-<li id="import"><span class="num" aria-hidden="true">5</span><h3>导入 DeckTerm</h3>
-<p>在设备上<a download href="https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-iOS.ipa">下载 IPA</a>，或把收到的 <b>DeckTerm-1.3-iOS.ipa</b> 存到「文件」。如果拿到的是离线 ZIP，先解压外层 ZIP，保留 IPA 原样。</p>
-<p>保持 Wi-Fi 和本地 VPN 连接。进入 <b>SideStore → My Apps → ＋</b>，在「文件」中选中这份 IPA，按提示安装。列表中出现 DeckTerm 和剩余天数后，从主屏幕打开它。</p>
-<p class="small">安装完成可以断开本地 VPN。如果平时通过 Tailscale 连接工作站，记得切回 Tailscale。</p></li>
+<li><span class="num" aria-hidden="true">1</span><h3>在 Mac 上打开工程</h3>
+<p>安装完整的 <a href="https://apps.apple.com/app/xcode/id497799835">Xcode</a>，首次启动时安装 iOS 开发组件。在 Mac 上<a href="https://github.com/Vmax-lab/DeckTerm/archive/refs/tags/v1.3.zip">下载源码 ZIP</a> 并解压，进入 <b>DeckTerm-1.3 → apple</b>，双击 <code>DeckTerm.xcodeproj</code>。等依赖下载完成。</p>
+<p class="small">保留这份工程，以后后续续签都用它。已装过 DeckTerm？换方式前先看<a href="#keep">如何保留配置</a>。</p></li>
+<li><span class="num" aria-hidden="true">2</span><h3>选择自己的签名团队</h3>
+<p>在 Xcode 的 <b>Settings → Accounts</b>（或 Apple Accounts）添加自己的 Apple 账户。选左侧蓝色工程图标，再选 <b>Targets → DeckTerm → Signing &amp; Capabilities</b>。开启自动签名，在 Team 里选自己的 Personal Team。</p>
+<p>首次安装，把 <b>Bundle Identifier</b> 中的示例标识换成自己的唯一值，例如 <code>org.yourname.DeckTerm</code>，把 <code>yourname</code> 换成你的英文代号。续签时不要再改。</p></li>
+<li><span class="num" aria-hidden="true">3</span><h3>连接真机并运行</h3>
+<p>用数据线连接设备，解锁并信任自己的 Mac。在 Xcode 顶部选中这台 iPhone 或 iPad，按 <b>⌘R</b>。若提示开启开发者模式，按下方说明操作后再运行一次。</p>
+<details class="extra"><summary>如何开启开发者模式和信任开发者？</summary>
+<p>先让 Xcode 与设备配对。在设备的「设置 → 隐私与安全性 → 开发者模式」开启并按提示重启，解锁后再次确认。若提示未受信任，进入「设置 → 通用 → VPN 与设备管理」，仅信任自己用于签名的开发者账户。</p></details>
+<p>看到「添加主机」或已有的主机列表后，停止 Xcode 调试，从主屏幕重新打开 DeckTerm。每台设备都要单独安装。</p></li>
 </ol>
-<div class="callout" id="renew"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5 5-5"/></svg>建议每 5 天提醒自己续签</h3>
-<p>连上 Wi-Fi，打开本地 VPN。在 SideStore 的 <b>My Apps</b> 点 <b>Refresh All</b>，确认 SideStore 和 DeckTerm 都恢复到 7 天。每台设备分别操作。</p>
-<p>续签不用重下 IPA。后台刷新可能失败，最好主动检查剩余天数。</p></div>
+<div class="callout" id="mac-renew"><h3>第 5 天，连回 Mac 续签</h3>
+<p>解锁设备并连线，打开原工程，保持原来的 <b>Team 和 Bundle Identifier</b>，选中真机再按 <b>⌘R</b>。确认构建成功，断开后能启动并连上原主机。</p>
+<p class="small">工程已配好签名时，也可在 <code>apple</code> 目录运行「安装或续签.command」。若系统拦截脚本，直接用 Xcode 即可。过期后也先保留原 App。</p>
+</div>
+<div class="tools"><a href="https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices">Apple 真机运行说明</a><a href="https://developer.apple.com/support/compare-memberships/">免费账户限制</a></div>
 </section>
+<section class="sideway way" aria-labelledby="sidestore">
+<h2 id="sidestore">用 SideStore 在设备上续签</h2>
+<p class="lead">首次安装需要自己的电脑。之后用 Wi-Fi 和本地 VPN 在设备上刷新。免费签名有效期 <strong>7 天</strong>，后台刷新可能失败。</p>
+<nav class="links" aria-label="SideStore 快速定位"><a href="#import">直接导入 IPA</a><a href="#renew">续签与自动化</a><a href="#signin">登录失败</a></nav>
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span><div class="step-title"><h3>准备本地 VPN</h3><span class="tag">iPhone / iPad</span></div>
+<p>设置锁屏密码并连接 Wi-Fi。如果已有可用的 LocalDevVPN 或 StosVPN，连接其中一个即可，跳过 WireGuard 和 EMProxy 步骤。</p>
+<p>首次设置请安装 <a href="https://apps.apple.com/app/wireguard/id1441195209">WireGuard</a>。在 <a href="https://docs.sidestore.io/docs/installation/prerequisites.html">SideStore 官方准备页</a>找到 Preparing Your Devices，点第 2 项的 <b>here</b> 下载 <code>SideStore.conf</code>。打开 WireGuard，点「＋ → 从文件或压缩包创建」，选中该文件，按系统提示允许添加 VPN 并打开 SideStore 隧道。</p>
+<p class="small">只使用官方配置。这个本地 VPN 用于安装和刷新，连接工作站另行设置。</p></li>
+<li><span class="num" aria-hidden="true">2</span><div class="step-title"><h3>安装独立稳定版 SideStore</h3><span class="tag">电脑</span></div>
+<p>从官网下载 <a href="https://iloader.app/">iloader</a>。Windows 先按官方准备页安装 iTunes。用数据线连接并解锁设备，确认「信任此电脑」。在 iloader 登录自己的 Apple 账户，选对设备，点 <b>Install SideStore (Stable)</b>。</p>
+<p class="small">iloader 和 SideStore 是第三方工具。这个网页无需登录，别把密码、验证码或配对文件发给他人。</p></li>
+<li><span class="num" aria-hidden="true">3</span><h3>信任开发者并开启开发者模式</h3>
+<p>在「设置 → 通用 → VPN 与设备管理」选择自己的开发者账户。iOS 17 点「信任」，18 及以上按提示允许并重启。在「设置 → 隐私与安全性 → 开发者模式」开启开关，重启解锁后确认。</p></li>
+<li><span class="num" aria-hidden="true">4</span><h3>先让 SideStore 刷新成功一次</h3>
+<p>重新连接 Wi-Fi 和本地 VPN。打开 SideStore，按提示允许本地网络访问。使用 WireGuard 时，在 <b>Settings → User Customizations</b> 打开 <b>EMProxy (WireGuard) Server</b>，点 Restart Now，再打开 SideStore。</p>
+<p>使用与 iloader 相同的账户登录。在 <b>My Apps</b> 点 SideStore 右侧的剩余天数，等刷新完成。应用可能返回主屏幕，稍后重开查看结果。</p>
+<p><strong>确认能刷新再继续。</strong> 如果登录或刷新失败，先看<a href="#signin">错误处理</a>。刚装好时显示 7 DAYS 不能证明刷新成功。</p></li>
+<li id="import"><span class="num" aria-hidden="true">5</span><h3>导入 DeckTerm，再验证续签</h3>
+<p>将 <a href="https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-iOS.ipa" download>DeckTerm-1.3-iOS.ipa</a> 保存到「文件」。在 <b>SideStore → My Apps → ＋</b> 选择这份 IPA。已有旧版时先阅读<a href="#keep">保留配置的说明</a>。</p>
+<p>确认列表里有 <strong>SideStore 和 DeckTerm</strong>。点 <b>Refresh All</b>，等两项都成功，再从主屏幕打开 DeckTerm。若只有 SideStore 一项，定时任务不会替 DeckTerm 续签。</p>
+<p class="small">若平时用 Tailscale 连接工作站，安装后切回 Tailscale，刷新时再切到本地 VPN。</p></li>
+</ol>
+<div class="callout" id="renew"><h3>第 5 天检查两款应用</h3>
+<p>连接 Wi-Fi 和本地 VPN，点 <b>My Apps → Refresh All</b>。确认没有失败提示，两项都恢复为约 7 天。iPhone 和 iPad 分别检查。</p>
+<details class="extra" id="auto"><summary>如何设置每天自动刷新？</summary>
+<p>先手动刷新成功，再打开 SideStore 的 <b>Settings → Background Refresh</b>。在系统「快捷指令 → 自动化」中选择「特定时间」，每天选一个常连 Wi-Fi 的时间，添加 SideStore 的 <b>Refresh All Apps</b> 操作。选择立即运行或启用自动化，具体名称随系统版本变化。</p>
+<p>若已有该任务，检查本机开关即可。手动运行一次，再回 My Apps 核对。定时执行也需要 Wi-Fi 和本地 VPN。若切回了 Tailscale，请预留手动刷新时间。</p>
+</details></div>
+<div class="tools"><a href="https://docs.sidestore.io/docs/installation/install.html">SideStore 官方步骤</a><a href="https://support.apple.com/zh-cn/guide/shortcuts/apd690170742/ios">快捷指令自动化</a></div>
+</section>
+<section class="help" id="signin" aria-labelledby="signin-title">
+<h3 id="signin-title">SideStore 登录失败怎么办？</h3>
+<p><b>Server busy、503 或 -1001</b> 可能与 Anisette 登录服务繁忙或请求超时有关。不要反复输密码或删除原 App。确认 Wi-Fi 和本地 VPN 已连接，稍后再试。持续超时可换一个可信 Wi-Fi 排查。</p>
+<p>若报配对失效，重新连接自己的电脑，按官方指南更新配对。若提示撤销证书，先确认同账户下哪些设备和应用会受影响。</p>
+<p>临近到期时，原本用 Xcode 安装的可直接用原工程续签。用 SideStore 安装的先保留原 App，查看下方的恢复方法。</p>
+<div class="tools"><a href="#keep">保留配置与恢复</a><a href="https://docs.sidestore.io/docs/troubleshooting/common-issues.html">SideStore 故障说明</a></div>
+</section>
+</div>
 <section class="android" aria-labelledby="android-title">
 <h2 id="android-title">在 Android 上安装</h2><p class="lead">用手机或平板直接安装 APK，无需电脑或定期续签。</p>
 <ol class="steps">
@@ -124,10 +187,17 @@ html:not([data-os]) .pills{display:none}html:not([data-os]) .android,html:not([d
 <li>点「保存并连接」。向管理员核对完整的 SHA-256 主机指纹，匹配后再信任。跳板和目标主机分别核对。</li></ul>
 </section>
 <section class="more" id="faq"><h2>常见问题</h2>
-<details class="qa ios"><summary>下载后找不到 IPA，或点开没反应？</summary><p>在 Safari 的下载列表点放大镜，或在「文件 → 浏览 → iCloud 云盘 / 我的 iPhone（iPad） → 下载项」查看。聊天软件内可用「分享 → 存储到文件」。回到 SideStore 的 My Apps 点「＋」选文件。离线预览打不开下载链接时，直接取压缩包里的 IPA。</p></details>
-<details class="qa ios"><summary>刷新失败，或报配对错误？</summary><p>先检查 Wi-Fi 和本地 VPN，确认其他 VPN 没有占用连接。若提示配对文件失效，可能需要重新连接自己的电脑，按 <a href="https://docs.sidestore.io/docs/troubleshooting/common-issues.html">SideStore 故障指南</a>恢复配对。遇到签名证书撤销提示时，先确认是否会影响同账户的其他开发应用。</p></details>
-<details class="qa ios"><summary>签名过期了，还能保留配置吗？</summary><p>先别删除 DeckTerm。如果 SideStore 能打开，先试「Refresh All」，必要时用相同账户重新导入原 IPA。若 SideStore 也打不开，用原账户和 iloader 在电脑上重新安装 SideStore，按第 3、4 步恢复后再刷新。重装不保证能保留原数据，若本机公钥改变，需重新授权。</p></details>
-<details class="qa ios"><summary>提示免费账户的应用数量已满？</summary><p>免费个人签名每台设备同时最多装 3 个应用，SideStore 和 DeckTerm 各占 1 个。先检查已有应用，在备份后自行决定是否腾出名额。详见 <a href="https://developer.apple.com/cn/help/account/basics/about-your-developer-account/">Apple 免费账户限制</a>。</p></details>
+<details class="qa ios" id="keep"><summary>换安装方式或签名过期，怎么保留配置？</summary>
+<p>先别删除 DeckTerm。能打开时在「… → 连接设置」私下记好主机、用户名、端口、跳板和启动选项，保留原始配置文件，核对本机公钥。不要分享私钥、验证码或终端截图。</p>
+<p>优先用原方式、原账户和原应用标识覆盖安装。Xcode 用原工程和 Team。SideStore 能打开就先点 Refresh All，打不开则用原账户从电脑重装 SideStore，重新验证刷新后再导入相同 IPA。</p>
+<p>不同签名或应用标识可能装出第二个图标，配置和钥匙串不一定继承。保留旧版，等新版本能连接工作站且已验证可续签，再决定是否移除。若公钥改变，请管理员重新授权。</p></details>
+<details class="qa ios"><summary>可以免去每周续签吗？</summary>
+<p>此页提供的是免费个人签名安装方式，有效期为 7 天。自动化也需要按时刷新成功。当前没有 DeckTerm 的 App Store 下载或 TestFlight 邀请链接。</p></details>
+<details class="qa ios"><summary>只有 Windows，SideStore 又登不进去？</summary>
+<p>可在自己的电脑上用 <a href="https://iloader.app/">iloader</a> 连接设备，登录后通过 IPA 安装功能选择 <a href="https://github.com/Vmax-lab/DeckTerm/releases/download/v1.3/DeckTerm-1.3-iOS.ipa">原版 IPA</a>，再按提示信任开发者、开启开发者模式。它也需要在线签名，不能保证避开服务故障。同样需要在 7 天到期前用电脑重新签名。已有安装请先<a href="#keep">确认如何保留配置</a>。</p></details>
+<details class="qa ios"><summary>下载 ZIP 还是 IPA？点不开怎么办？</summary>
+<p>Mac 上用 Xcode 时解压源码 ZIP，打开 apple 目录的工程。用 SideStore 时将 IPA 保存到「文件」，在 My Apps 点「＋」选择它，切勿解压 IPA。若拿到旧版离线包，只解压外层 ZIP，安装步骤以本页为准。</p></details>
+<details class="qa ios"><summary>提示免费账户的应用数量已满？</summary><p>免费个人签名每台设备同时最多装 3 个应用。独立 SideStore 和 DeckTerm 各占 1 个。先检查已有应用并备份，别为腾名额删除唯一可用的版本。详见 <a href="https://developer.apple.com/support/compare-memberships/">Apple 免费账户限制</a>。</p></details>
 <details class="qa android"><summary>系统拦截了 APK，怎么办？</summary><p>确认系统为 Android 8.0 或以上，核对来源和 SHA-256。设备受组织管理时请联系管理员，遇到安全警告先暂停安装。可查阅 <a href="https://support.google.com/android/answer/9457058?hl=zh-Hans">Android 安装说明</a>。</p></details>
 <details class="qa"><summary>已经装好了，为什么连不上主机？</summary><p>安装包不包含 SSH 账号，也不会开通服务器权限。检查工作站网络、端口、用户名和这台设备的公钥是否已授权。若提示主机指纹变化，先找管理员核实。</p></details>
 </section>
@@ -135,23 +205,49 @@ html:not([data-os]) .pills{display:none}html:not([data-os]) .android,html:not([d
 </article></main>
 <script>
 (function(){
- const buttons=Array.from(document.querySelectorAll('button[data-os]'));
- function select(os){
-   document.documentElement.dataset.os=os;
-   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
+ const root=document.documentElement;
+ const platformButtons=[...document.querySelectorAll('button[data-os]')];
+ const methodButtons=[...document.querySelectorAll('button[data-method]')];
+ const sideLinks=['sidestore','import','renew','auto'];
+ const macLinks=['xcode','mac-renew'];
+ function select(os,method){
+   root.dataset.os=os;
+   root.dataset.method=method;
+   platformButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
+   methodButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.method===method)));
  }
- function fromURL(){
+ function followURL(){
+   const params=new URLSearchParams(location.search);
    const hash=location.hash.slice(1);
-   if(hash==='android'||hash==='android-title')return 'android';
-   if(['ios','intro','import','renew'].includes(hash))return 'ios';
-   return new URLSearchParams(location.search).get('os')||(/Android/i.test(navigator.userAgent)?'android':'ios');
+   const fallback=/Android/i.test(navigator.userAgent)?'android':'ios';
+   let os=params.get('os')||fallback;
+   let method=params.get('method')==='sidestore'?'sidestore':'xcode';
+   if(['android','android-title'].includes(hash))os='android';
+   if(['ios','intro','signin','keep',...sideLinks,...macLinks].includes(hash))os='ios';
+   if(sideLinks.includes(hash))method='sidestore';
+   if(macLinks.includes(hash))method='xcode';
+   select(os==='android'?'android':'ios',method);
+   const el=document.getElementById(hash);
+   if(el instanceof HTMLDetailsElement)el.open=true;
+   if(el && hash!=='top')el.scrollIntoView();
  }
- select(fromURL()==='android'?'android':'ios');
- buttons.forEach(b=>b.addEventListener('click',()=>{
-   select(b.dataset.os);
-   try{const url=new URL(location.href);url.hash='';url.searchParams.set('os',b.dataset.os);history.replaceState(null,'',url)}catch(e){}
- }));
- window.addEventListener('hashchange',()=>{if(['#android','#ios','#import','#renew'].includes(location.hash)) select(fromURL());});
+ function choose(os,method){
+   const guide=document.querySelector('.guide');
+   const below=guide.getBoundingClientRect().top<0;
+   select(os,method);
+   if(below)guide.scrollIntoView();
+   try{
+     const url=new URL(location.href);
+     url.hash='';
+     url.searchParams.set('os',os);
+     url.searchParams.set('method',method);
+     history.replaceState(null,'',url);
+   }catch(e){}
+ }
+ platformButtons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.os,root.dataset.method)));
+ methodButtons.forEach(b=>b.addEventListener('click',()=>choose('ios',b.dataset.method)));
+ followURL();
+ window.addEventListener('hashchange',followURL);
  document.querySelectorAll('a[href^="https://"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
  let opened;
  window.addEventListener('beforeprint',()=>{opened=Array.from(document.querySelectorAll('details:not([open])'));opened.forEach(d=>d.open=true)});
